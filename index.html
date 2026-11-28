@@ -5,7 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ken Web</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #91C9FA;
+        }
+    </style>
 </head>
 
 <body>
@@ -14,9 +20,11 @@
             <nav class="navbar bg-body-tertiary">
                 <div class="container-fluid">
                     <a class="navbar-brand" href="#">
-                        <img src="/docs/5.3/assets/brand/bootstrap-logo.svg" alt="Logo" width="30" height="24"
+                        <img src="/assets/aduck.gif" alt="Logo" width="60" height="50"
                             class="d-inline-block align-text-top">
-                        Title
+                        <span style="font-size: 30px;">
+                            𝕂𝕖𝕟'𝕤 𝕡𝕣𝕠𝕛𝕖𝕔𝕥𝕤 𝕤𝕙𝕠𝕨𝕔𝕒𝕤𝕖
+                        </span>
                     </a>
                 </div>
             </nav>
@@ -34,6 +42,17 @@
                 </div>
             </div> -->
 
+            <!-- <div class="card" style="width: 18rem;">
+                <img src="..." class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card’s content.</p>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div> -->
+
+
         </div>
 
 
@@ -47,27 +66,71 @@
 
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
-        <script src="/assets/data/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+        integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
+        crossorigin="anonymous"></script>
+    <script src="/assets/data/data.js"></script>
 
     <script>
-        
-        sectionprojectsEL = document.getElementById("section-projects")
-        // console.log(data);
-        
 
-        for (let i=0; i<data.length;i++){
+        let sectionprojectsEL = document.getElementById("section-projects")
+        // console.log(data);
+        let containerEL = document.createElement("div")
+        containerEL.classList.add("container")
+        sectionprojectsEL.append(containerEL)
+
+        let rowEL = document.createElement("div")
+        rowEL.classList.add("row")
+
+
+        for (let i = 0; i < data.length; i++) {
             let it = data[i]
+            imgurl = it.imgurl
+            cardtext = it.textC
+            cardTitle = it.cardTitle
+
             // console.log(it);
+
+            let colEL = document.createElement("div")
+            colEL.classList.add("col-3")
+
             let cardEL = document.createElement("div")
             cardEL.classList.add("card")
             cardEL.style = ("width: 18rem;")
-            cardEL.id = ("card-",i)
+            cardEL.id = ("card-", i)
 
-            let imgEL = document.getElementById("img")
-            imgEL.src = ""
+            let imgEL = document.createElement("img")
+            imgEL.src = it.imgurl
             imgEL.classList.add("card-img-top")
             imgEL.alt = "image"
+            console.log(it.imgurl);
+
+
+            let cardbodyEL = document.createElement("div")
+            cardbodyEL.classList.add("card-body")
+
+            let cardtextEL = document.createElement("p")
+            cardtextEL.classList.add("card-text")
+            cardtextEL.textContent = (it.textC)
+
+            let cardbtnEL = document.createElement("a")
+            cardbtnEL.href = ("")
+            cardbtnEL.classList.add("btn", "btn-primary")
+            cardbtnEL.textContent = ("go see it")
+
+            let cardtitleEL = document.createElement("h5")
+            cardtitleEL.textContent = (it.title)
+
+            cardEL.append(imgEL)
+            cardbodyEL.append(cardtitleEL)
+            cardbodyEL.append(cardtextEL)
+            cardbodyEL.append(cardbtnEL)
+            cardEL.append(cardbodyEL)
+            colEL.append(cardEL)
+            rowEL.append(colEL)
+            containerEL.append(rowEL)
+            // sectionprojectsEL.append(containerEL)
+
 
 
 
