@@ -4,141 +4,673 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ken Web</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <title>Ken's Projects Showcase</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* =========================
+   BLACK & GOLD THEME
+========================= */
+
+        :root {
+            --black: #0b0b0b;
+            --dark: #141414;
+            --dark-card: #1c1c1c;
+            --gold: #d4af37;
+            --gold-light: #f5d77a;
+            --white: #f5f5f5;
+            --gray: #a5a5a5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #91C9FA;
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(11, 11, 11, 0.97);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--gold) !important;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand img {
+            width: 70px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            color: #ddd !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--gold);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* HERO */
+
+        #section-intro {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 50%, #493a16 0%, transparent 35%),
+                linear-gradient(135deg, #050505, #181818);
+            color: white;
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-text h1 {
+            font-size: clamp(40px, 6vw, 70px);
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: -2px;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            color: #c4c4c4;
+            margin-top: 20px;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: #111;
+            padding: 13px 32px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            color: black;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 45px;
+        }
+
+        /* SWIPER */
+
+        #section-swiper {
+            padding: 75px 0;
+            background: #101010;
+        }
+
+        .swiper {
+            width: 100%;
+            padding: 20px 10px 50px;
+        }
+
+        .swiper-slide {
+            height: 290px;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .swiper-slide:hover img {
+            transform: scale(1.08);
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+        }
+
+        .slide-caption h4 {
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .slide-caption p {
+            color: #ddd;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--gold);
+        }
+
+        .swiper-pagination-bullet {
+            background: #777;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--gold);
+        }
+
+        /* PROJECTS */
+
+        #section-projects {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        #section-projects .card {
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            height: 100%;
+            transition: 0.35s;
+        }
+
+        #section-projects .card:hover {
+            transform: translateY(-9px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 35px rgba(212, 175, 55, 0.12);
+        }
+
+        #section-projects .card-img-top {
+            height: 210px;
+            object-fit: cover;
+        }
+
+        #section-projects .card-body {
+            padding: 23px;
+        }
+
+        #section-projects .card-title {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        #section-projects .card-text {
+            color: #aaa;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            border: none;
+            border-radius: 25px;
+            padding: 9px 22px;
+            color: #111;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: white;
+            color: #111;
+        }
+
+        /* HOBBIES */
+
+        #section-hobbies {
+            background: #151515;
+            padding: 80px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hobby-card {
+            background: linear-gradient(145deg, #222, #141414);
+            padding: 38px 22px;
+            text-align: center;
+            border-radius: 18px;
+            height: 100%;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: 0.35s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.12);
+        }
+
+        .hobby-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .hobby-card h4 {
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .hobby-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #050505;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
         }
     </style>
+
 </head>
 
 <body>
-    <div id="wrapper">
-        <div class="section" id="section-nav">
-            <nav class="navbar bg-body-tertiary">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#">
-                        <img src="assets/aduck.gif" alt="Logo" width="60" height="50"
-                            class="d-inline-block align-text-top">
-                        <span style="font-size: 30px;">
-                            𝕂𝕖𝕟'𝕤 𝕡𝕣𝕠𝕛𝕖𝕔𝕥𝕤 𝕤𝕙𝕠𝕨𝕔𝕒𝕤𝕖
-                        </span>
-                    </a>
-                </div>
-            </nav>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+
+                <img src="assets/aduck.gif" width="50" height="40" alt="Logo">
+                𝕂𝕖𝕟'𝕤 𝕡𝕣𝕠𝕛𝕖𝕔𝕥𝕤 𝕤𝕙𝕠𝕨𝕔𝕒𝕤𝕖
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#section-intro">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#section-swiper">Highlights</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#section-projects">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#section-hobbies">Hobbies</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
         </div>
-        <div class="section" id="section-intro">
-            <h5>My name is Ken</h5>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section id="section-intro">
+
+        <div class="container">
+
+            <div class="hero-text">
+
+                <h1>🄷🄴🅈, 🄸'🄼 🄺🄴🄽</h1>
+
+                <p>
+                    𝓦𝓮𝓵𝓬𝓸𝓶𝓮 𝓽𝓸 𝓶𝔂 𝓹𝓮𝓻𝓼𝓸𝓷𝓪𝓵 𝓹𝓻𝓸𝓳𝓮𝓬𝓽 𝓼𝓱𝓸𝔀𝓬𝓪𝓼𝓮.
+                    𝓗𝓮𝓻𝓮 𝔂𝓸𝓾 𝓬𝓪𝓷 𝓮𝔁𝓹𝓵𝓸𝓻𝓮 𝓶𝔂 𝓹𝓻𝓸𝓳𝓮𝓬𝓽𝓼, 𝓬𝓻𝓮𝓪𝓽𝓲𝓿𝓲𝓽𝔂,
+                    𝓪𝓷𝓭 𝓽𝓱𝓮 𝓽𝓱𝓲𝓷𝓰𝓼 𝓘 𝓵𝓸𝓿𝓮 𝓭𝓸𝓲𝓷𝓰
+                </p>
+
+                <a href="#section-projects" class="hero-btn">
+                    Explore My Projects →
+                </a>
+
+            </div>
+
         </div>
-        <div class="section" id="section-projects">
 
-            <!-- <div class="card" style="width: 18rem;" id="card-1">
-                <img src="..." class="card-img-top" alt="...">
-                <div class="card-body">
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
-                        card’s content.</p>
+    </section>
+
+
+    <!-- SWIPER SECTION -->
+
+    <section id="section-swiper">
+
+        <div class="container">
+
+            <h2 class="section-title">My Highlights ✨</h2>
+
+            <p class="section-subtitle">
+                Take a look at some of my favorite projects!
+            </p>
+
+            <div class="swiper mySwiper">
+
+                <div class="swiper-wrapper" id="swiper-wrapper">
+
+                    <!-- Slides generated by JavaScript -->
+
                 </div>
-            </div> -->
 
-            <!-- <div class="card" style="width: 18rem;">
-                <img src="..." class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
-                        card’s content.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div> -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
 
+            </div>
 
         </div>
 
+    </section>
 
 
-    </div>
+    <!-- PROJECTS SECTION -->
+
+    <section id="section-projects">
+
+        <div class="container">
+
+            <h2 class="section-title">My Projects 💻</h2>
+
+            <p class="section-subtitle">
+                Some things I've created and worked on.
+            </p>
+
+            <div class="row" id="projects-row">
+
+                <!-- Project cards generated by JavaScript -->
+
+            </div>
+
+        </div>
+
+    </section>
 
 
+    <!-- HOBBIES SECTION -->
+
+    <section id="section-hobbies">
+
+        <div class="container">
+
+            <h2 class="section-title">My Favorite Hobbies</h2>
+
+            <p class="section-subtitle">
+                Things I enjoy doing in my free time.
+            </p>
+
+            <div class="row g-4" id="hobbies-row">
+
+                <!-- Hobby cards generated by JavaScript -->
+
+            </div>
+
+        </div>
+
+    </section>
 
 
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p class="mb-0">
+            © 2026 Ken's Projects Showcase | Made by a duck
+        </p>
+
+    </footer>
 
 
+    <!-- SCRIPTS -->
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
-        integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
     <script src="assets/data/data.js"></script>
+
 
     <script>
 
-        let sectionprojectsEL = document.getElementById("section-projects")
-        // console.log(data);
-        let containerEL = document.createElement("div")
-        containerEL.classList.add("container")
-        sectionprojectsEL.append(containerEL)
+        // PROJECT CARDS
 
-        let rowEL = document.createElement("div")
-        rowEL.classList.add("row")
-
+        let projectsRow = document.getElementById("projects-row");
 
         for (let i = 0; i < data.length; i++) {
-            let it = data[i]
-            imgurl = it.imgurl
-            cardtext = it.textC
-            cardTitle = it.cardTitle
 
-            // console.log(it);
+            let it = data[i];
 
-            let colEL = document.createElement("div")
-            colEL.classList.add("col-3")
+            let col = document.createElement("div");
+            col.classList.add("col-lg-4", "col-md-6", "mb-4");
 
-            let cardEL = document.createElement("div")
-            cardEL.classList.add("card")
-            cardEL.style = ("width: 18rem;")
-            cardEL.id = ("card-", i)
+            let card = document.createElement("div");
+            card.classList.add("card");
 
-            let imgEL = document.createElement("img")
-            imgEL.src = it.imgurl
-            imgEL.classList.add("card-img-top")
-            imgEL.alt = "image"
-            console.log(it.imgurl);
+            let img = document.createElement("img");
+            img.src = it.imgurl;
+            img.alt = it.cardTitle || it.title;
+            img.classList.add("card-img-top");
 
+            let cardBody = document.createElement("div");
+            cardBody.classList.add("card-body");
 
-            let cardbodyEL = document.createElement("div")
-            cardbodyEL.classList.add("card-body")
+            let title = document.createElement("h5");
+            title.classList.add("card-title");
+            title.textContent = it.cardTitle || it.title;
 
-            let cardtextEL = document.createElement("p")
-            cardtextEL.classList.add("card-text")
-            cardtextEL.textContent = (it.textC)
+            let text = document.createElement("p");
+            text.classList.add("card-text");
+            text.textContent = it.textC;
 
-            let cardbtnEL = document.createElement("a")
-            cardbtnEL.href = ("")
-            cardbtnEL.classList.add("btn", "btn-primary")
-            cardbtnEL.textContent = ("go see it")
+            let btn = document.createElement("a");
+            btn.href = it.link || "#";
+            btn.classList.add("btn", "btn-primary");
+            btn.textContent = "Go see it";
 
-            let cardtitleEL = document.createElement("h5")
-            cardtitleEL.textContent = (it.title)
+            cardBody.append(title, text, btn);
+            card.append(img, cardBody);
+            col.append(card);
 
-            cardEL.append(imgEL)
-            cardbodyEL.append(cardtitleEL)
-            cardbodyEL.append(cardtextEL)
-            cardbodyEL.append(cardbtnEL)
-            cardEL.append(cardbodyEL)
-            colEL.append(cardEL)
-            rowEL.append(colEL)
-            containerEL.append(rowEL)
-            // sectionprojectsEL.append(containerEL)
-
-
-
+            projectsRow.append(col);
 
         }
 
 
+        // SWIPER SLIDES
+
+        let swiperWrapper = document.getElementById("swiper-wrapper");
+
+        for (let i = 0; i < data.length; i++) {
+
+            let it = data[i];
+
+            let slide = document.createElement("div");
+            slide.classList.add("swiper-slide");
+
+            let img = document.createElement("img");
+            img.src = it.imgurl;
+            img.alt = it.cardTitle || it.title;
+
+            let caption = document.createElement("div");
+            caption.classList.add("slide-caption");
+
+            let heading = document.createElement("h4");
+            heading.textContent = it.cardTitle || it.title;
+
+            let description = document.createElement("p");
+            description.textContent = it.textC;
+
+            caption.append(heading, description);
+            slide.append(img, caption);
+
+            swiperWrapper.append(slide);
+
+        }
+
+
+        // INITIALIZE SWIPER
+
+        let swiper = new Swiper(".mySwiper", {
+
+            slidesPerView: 1,
+            spaceBetween: 25,
+            loop: data.length > 1,
+
+            autoplay: data.length > 1 ? {
+                delay: 3000,
+                disableOnInteraction: false
+            } : false,
+
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+
+            breakpoints: {
+
+                768: {
+                    slidesPerView: 2
+                },
+
+                1024: {
+                    slidesPerView: 3
+                }
+
+            }
+
+        });
+
+
+        // HOBBIES
+
+        let hobbiesRow = document.getElementById("hobbies-row");
+
+        for (let i = 0; i < hobbies.length; i++) {
+
+            let hobby = hobbies[i];
+
+            let col = document.createElement("div");
+            col.classList.add("col-lg-3", "col-md-6");
+
+            let card = document.createElement("div");
+            card.classList.add("hobby-card");
+
+            let icon = document.createElement("div");
+            icon.classList.add("hobby-icon");
+            icon.textContent = hobby.icon;
+
+            let title = document.createElement("h4");
+            title.textContent = hobby.title;
+
+            let description = document.createElement("p");
+            description.textContent = hobby.description;
+
+            card.append(icon, title, description);
+            col.append(card);
+
+            hobbiesRow.append(col);
+
+        }
 
     </script>
+
 </body>
 
 </html>
